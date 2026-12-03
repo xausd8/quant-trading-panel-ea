@@ -1,5 +1,7 @@
 # Quant Trading Panel EA（量化交易面板智能交易顾问）
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 一个面向 MetaTrader 4（MT4，4 代外汇交易终端）的可拖动、可折叠交易面板 EA（Expert Advisor，智能交易顾问/自动交易程序），使用 MQL4（MetaQuotes 4 代编程语言）编写。代码按「定义 — 信号 — 执行 — 界面 — 控制」分层，界面只产出命令，控制层统一协调，执行层负责下单与风控。
 
 ## 功能特性
@@ -26,6 +28,14 @@
 2. 在 MetaEditor（MT4 内置代码编辑器）中打开入口 `.mq4`，编译应通过。
 3. 把 EA 从导航器拖到任意图表，允许自动交易。
 4. 面板上可手动开多、开空、全平；信号与强度随新 K 线刷新。
+
+## 工程要点（Engineering Notes）
+
+- **纯原生 MQL4**：不调用外部 DLL，信号判断与下单均使用 MT4 内置函数。
+- **编译状态**：MetaEditor 4 编译通过，`0 errors, 0 warnings`。
+- **分层架构**：定义（Defines）→ 信号（Signals，只判方向）→ 执行（Trade）→ 界面（UI）→ 控制（Controller），各层职责单向依赖。
+- **信号投票**：EMA 交叉、RSI 超买超卖、ATR 波动突破三路投票，折算 0–100 信号强度。
+- **风控手数**：按净值风险百分比与止损点数反算手数，并对齐最小手、最大手与手数步长。
 
 ## 风险声明
 
